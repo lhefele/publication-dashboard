@@ -1,0 +1,10 @@
+_site/
+.Rproj.user/
+.Rhistory
+index_files/
+.Renviron
+
+/.quarto/
+**/*.quarto_ipynb
+.quarto/
+*.knit.md

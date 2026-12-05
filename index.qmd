@@ -1,0 +1,102 @@
+---
+title: "My peer-reviewed publications"
+format:
+  dashboard:
+    orientation: rows
+    scrolling: true
+    theme: [cosmo, custom.scss]
+    nav-buttons:
+      - icon: person-badge
+        href: https://orcid.org/0000-0001-5449-9503
+---
+
+```{r}
+#| include: false
+library(dplyr)
+library(tidyr)
+library(readr)
+library(stringr)
+library(ggplot2)
+library(plotly)
+library(DT)
+
+pubs <- read_csv("data/publications.csv", show_col_types = FALSE)
+updated <- readLines("data/last_updated.txt")
+
+# One row per publication x theme (a publication can sit in several themes)
+pubs_theme <- pubs |>
+  separate_longer_delim(themes, delim = "; ")
+
+# Blue / green / grey palette, one colour per theme (extend if you add themes)
+palette <- c("#1f4e79", "#3a7fb8", "#8fb8d9", "#2e8b6e", "#7fbfa3", "#8a96a3",
+             "#4b5d6e", "#b9c4ce")
+theme_names <- sort(unique(pubs_theme$themes))
+theme_cols  <- setNames(rep_len(palette, length(theme_names)), theme_names)
+```
+
+## Row {height=150px}
+
+```{r}
+#| content: valuebox
+#| title: "Peer-reviewed publications"
+list(icon = "journal-text", color = "light", value = nrow(pubs))
+```
+
+```{r}
+#| content: valuebox
+#| title: "Open access"
+list(icon = "unlock", color = "light",
+     value = paste0(round(100 * mean(pubs$open_access)), "%"))
+```
+
+## Row {height=480px}
+
+```{r}
+#| title: Publications per year, by theme
+p <- pubs_theme |>
+  count(year, themes) |>
+  ggplot(aes(year, n, fill = themes,
+             text = paste0(themes, "<br>", year, ": ", n))) +
+  geom_col(width = 0.75) +
+  scale_fill_manual(values = theme_cols) +
+  scale_x_continuous(breaks = scales::breaks_pretty()) +
+  labs(x = NULL, y = "Publications", fill = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major.x = element_blank(),
+        text = element_text(colour = "#2b3440"))
+ggplotly(p, tooltip = "text") |>
+  layout(legend = list(orientation = "h", y = -0.15))
+```
+
+```{r}
+#| title: Publications per theme
+pubs_theme |>
+  group_by(Theme = themes) |>
+  summarise(Publications = n(), `First year` = min(year), `Latest year` = max(year)) |>
+  arrange(desc(Publications)) |>
+  datatable(rownames = FALSE, options = list(dom = "t", pageLength = 50))
+```
+
+## Row {height=800px}
+
+```{r}
+#| title: All publications (use the boxes above each column to filter)
+pubs |>
+  mutate(Title = ifelse(is.na(doi), title,
+                        paste0('<a href="https://doi.org/', doi, '" target="_blank">', title, "</a>")),
+         OA = ifelse(open_access, "Yes", "No")) |>
+  select(Year = year, Title, Journal = journal, Themes = themes,
+         Citations = citations, OA, Field = field, Keywords = keywords) |>
+  datatable(escape = FALSE, rownames = FALSE, filter = "top",
+            extensions = "Buttons",
+            options = list(pageLength = 25, dom = "Bfrtip",
+                           buttons = c("copy", "csv"),
+                           order = list(list(0, "desc"))))
+```
+
+## Row {height=70px}
+
+::: {.card}
+Data from [OpenAlex](https://openalex.org), matched on ORCID iD. Last updated `r updated`.
+:::

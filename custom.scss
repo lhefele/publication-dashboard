@@ -1,0 +1,30 @@
+/*-- scss:defaults --*/
+// Calm blue / green / grey palette
+$primary:   #1f4e79;   // deep blue
+$secondary: #6c7a89;   // slate grey
+$success:   #2e8b6e;   // teal green
+$info:      #3a7fb8;   // mid blue
+$light:     #e9edf1;   // light grey (summary boxes)
+$body-bg:   #f5f7fa;
+$body-color: #2b3440;
+$navbar-bg: #1f4e79;
+$font-family-sans-serif: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+/*-- scss:rules --*/
+.card {
+  border: 1px solid #e1e6ec;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(31, 78, 121, 0.06);
+}
+.card-header {
+  background: #ffffff;
+  color: #1f4e79;
+  font-weight: 600;
+}
+.bslib-value-box .value-box-value { font-size: 1.8rem; line-height: 1.2; margin: 0; }
+.bslib-value-box .value-box-title { font-size: 0.9rem; }
+.bslib-value-box.bg-light { color: #1f4e79; }
+.bslib-value-box.bg-light .value-box-showcase { color: #3a7fb8; }
+.bslib-value-box .value-box-showcase .bi,
+.bslib-value-box .value-box-showcase svg { font-size: 2.2rem; width: 2.2rem; height: 2.2rem; }
+.bslib-value-box .value-box-area { padding: 0.6rem 1rem; overflow: visible; }

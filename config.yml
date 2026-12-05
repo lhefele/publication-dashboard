@@ -1,0 +1,12 @@
+# Your ORCID iD (the 16-digit number from orcid.org)
+orcid: "0000-0001-5449-9503"
+
+# Optional: an email address puts the requests in OpenAlex's faster "polite pool".
+# Leave empty if you prefer not to send one.
+contact_email: ""
+
+# OpenAlex work types to include. "article" and "review" = journal papers.
+# Add "book-chapter", "book" or "preprint" if you want those too.
+work_types:
+  - article
+  - review
